@@ -42,6 +42,13 @@ public sealed partial class WeaponClassSystem : EntitySystem
 
         var proto = ProtoMan.Index(ent.Comp.Class);
         var level = GetSkillLevel(proto, args.User);
+
+        if (level < proto.MeleeRequiredSkillLevel)
+        {
+            args.Damage *= proto.MeleeDamageDecrease;
+            return;
+        }
+
         args.Damage *= proto.MeleeDamage.GetCurve(level);
     }
 

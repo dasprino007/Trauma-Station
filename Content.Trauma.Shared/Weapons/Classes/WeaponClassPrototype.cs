@@ -51,6 +51,23 @@ public sealed partial class WeaponClassPrototype : IPrototype
     };
 
     /// <summary>
+    /// Minimal required skill level,
+    /// when is less than required the weapon
+    /// will have a weapon decrease
+    ///
+    /// When attribute is 0 will not have a damage decrease
+    /// </summary>
+    [DataField]
+    public int MeleeRequiredSkillLevel = 0;
+
+    /// <summary>
+    /// This is the melee damage decrease,
+    /// for default will decrease 50% the damage
+    /// </summary>
+    [DataField]
+    public float MeleeDamageDecrease = 0.5f;
+
+    /// <summary>
     /// Skill curve to scale gun aiming speed by.
     /// Default is [-30%, +60%] neutral at lvl 30
     /// </summary>
