@@ -52,17 +52,14 @@ public sealed partial class WeaponClassPrototype : IPrototype
 
     /// <summary>
     /// Minimal required skill level,
-    /// when is less than required the weapon
-    /// will have a weapon decrease
-    ///
-    /// When attribute is 0 will not have a damage decrease
+    /// when is less than required the weapon will have a weapon decrease in damage <see cref="MeleeDamageDecrease"/>
     /// </summary>
     [DataField]
-    public int MeleeRequiredSkillLevel = 0;
+    public int MeleeRequiredSkillLevel;
 
     /// <summary>
     /// This is the melee damage decrease,
-    /// for default will decrease 50% the damage
+    /// when required skill level is false <see cref="MeleeRequiredSkillLevel"/>
     /// </summary>
     [DataField]
     public float MeleeDamageDecrease = 0.5f;

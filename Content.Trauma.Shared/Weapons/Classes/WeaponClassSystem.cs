@@ -17,15 +17,7 @@ public sealed partial class WeaponClassSystem : EntitySystem
 
     public static readonly ProtoId<WeaponClassPrototype> Unarmed = "Unarmed";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<WeaponClassComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<WeaponClassComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
-        SubscribeLocalEvent<WeaponClassComponent, GetRecoilModifiersEvent>(OnGetRecoilModifiers);
-    }
-
+    [SubscribeLocalEvent]
     private void OnExamined(Entity<WeaponClassComponent> ent, ref ExaminedEvent args)
     {
         if (!_knowledge.SkillsEnabled || !args.IsInDetailsRange || !ent.Comp.Examinable)
@@ -35,6 +27,7 @@ public sealed partial class WeaponClassSystem : EntitySystem
         args.PushMarkup($"This weapon benefits from [color=green]{name}[/color] training");
     }
 
+    [SubscribeLocalEvent]
     private void OnGetMeleeDamage(Entity<WeaponClassComponent> ent, ref GetMeleeDamageEvent args)
     {
         if (!_knowledge.SkillsEnabled)
@@ -53,6 +46,7 @@ public sealed partial class WeaponClassSystem : EntitySystem
     }
 
     // TODO: reduce aiming time instead of spread slop
+    [SubscribeLocalEvent]
     private void OnGetRecoilModifiers(Entity<WeaponClassComponent> ent, ref GetRecoilModifiersEvent args)
     {
         if (args.User == ent.Owner || !_knowledge.SkillsEnabled)
