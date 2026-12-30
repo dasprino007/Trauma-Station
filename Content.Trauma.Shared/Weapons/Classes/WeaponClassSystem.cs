@@ -3,7 +3,9 @@
 using Content.Goobstation.Common.Weapons.Ranged;
 using Content.Shared.Examine;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Trauma.Shared.Knowledge.Components;
 using Content.Trauma.Shared.Knowledge.Systems;
+using Content.Trauma.Shared.Weapons.Melee;
 
 namespace Content.Trauma.Shared.Weapons.Classes;
 
@@ -13,7 +15,9 @@ namespace Content.Trauma.Shared.Weapons.Classes;
 public sealed partial class WeaponClassSystem : EntitySystem
 {
     [Dependency] private SharedKnowledgeSystem _knowledge = default!;
+    [Dependency] private MeleeRequiredKnowledgeLevelSystem _meleeRequiredKnowledgeLevel = default!;
     [Dependency] private EntityQuery<WeaponClassComponent> _query = default!;
+    [Dependency] private EntityQuery<MeleeRequiredKnowledgeLevelComponent> _requiredMeleeQuery = default!;
 
     public static readonly ProtoId<WeaponClassPrototype> Unarmed = "Unarmed";
 
@@ -30,17 +34,11 @@ public sealed partial class WeaponClassSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnGetMeleeDamage(Entity<WeaponClassComponent> ent, ref GetMeleeDamageEvent args)
     {
-        if (!_knowledge.SkillsEnabled)
+        if (!_knowledge.SkillsEnabled || !HasMeeleRequiredSkillLevel(args.User, ent))
             return;
 
         var proto = ProtoMan.Index(ent.Comp.Class);
         var level = GetSkillLevel(proto, args.User);
-
-        if (level < proto.MeleeRequiredSkillLevel)
-        {
-            args.Damage *= proto.MeleeDamageDecrease;
-            return;
-        }
 
         args.Damage *= proto.MeleeDamage.GetCurve(level);
     }
@@ -68,4 +66,8 @@ public sealed partial class WeaponClassSystem : EntitySystem
 
     public int GetSkillLevel(WeaponClassPrototype proto, EntityUid user)
         => _knowledge.GetKnowledgeLevel(user, proto.Knowledge);
+
+    public bool HasMeeleRequiredSkillLevel(EntityUid user, EntityUid weapon)
+        => _requiredMeleeQuery.TryComp(weapon, out var comp)
+           && _meleeRequiredKnowledgeLevel.HasRequiredKnowledgeLevel(user, comp);
 }

@@ -10,7 +10,6 @@
   id: Bludgeon
   name: bludgeon
   knowledge: KnowledgeWeaponsBludgeon
-  meleeRequiredSkillLevel: 25
 
 # small blade to stab or slash with
 - type: weaponClass
@@ -23,14 +22,12 @@
   id: Sword
   name: sword
   knowledge: KnowledgeWeaponsLongBlade
-  meleeRequiredSkillLevel: 25
 
 # long usually pointy stick you thrust at people ( ͡° ͜ʖ ͡°)
 - type: weaponClass
   id: Polearm
   name: polearm
   knowledge: KnowledgeWeaponsPolearm
-  meleeRequiredSkillLevel: 25
 
 # trying to zap people without killing them
 - type: weaponClass
@@ -49,7 +46,6 @@
   id: Energy
   name: energy
   knowledge: KnowledgeWeaponsEnergy
-  meleeRequiredSkillLevel: 25
 
 # shields
 - type: weaponClass
